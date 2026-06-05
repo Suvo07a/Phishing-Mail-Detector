@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mail Phishing Detector</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Cyber security project</p>
+          <h1>Mail Phishing Detector</h1>
+          <p class="subtitle">Scan email text for phishing warning signs, risk score, and clear reasons.</p>
+        </div>
+        <div class="hero-badge">
+          <span>Rule based</span>
+          <strong>0-100</strong>
+          <small>Risk score</small>
+        </div>
+      </section>
+
+      <section class="app-grid">
+        <form class="input-box" id="detectorForm">
+          <div class="box-title">
+            <div>
+              <p class="eyebrow">Input</p>
+              <label for="emailInput">Email Content</label>
+            </div>
+            <span class="status-pill">Manual scan</span>
+          </div>
+
+          <textarea id="emailInput" placeholder="Paste full email content here, including From, Reply-To, Subject, links, and message body..."></textarea>
+
+          <div class="buttons">
+            <button class="primary" type="submit">Detect</button>
+            <button class="secondary" id="clearButton" type="button">Clear</button>
+          </div>
+
+          <div class="hint-row">
+            <span>Checks sender mismatch</span>
+            <span>Finds risky links</span>
+            <span>Flags password requests</span>
+            <span>Analyzes headers</span>
+            <span>Scans attachments</span>
+          </div>
+
+          <div class="mini-stats">
+            <div>
+              <span id="wordCount">0</span>
+              <small>Words</small>
+            </div>
+            <div>
+              <span id="linkCount">0</span>
+              <small>Links</small>
+            </div>
+            <div>
+              <span id="signalCount">0</span>
+              <small>Signals</small>
+            </div>
+          </div>
+        </form>
+
+        <section class="result-box">
+          <div class="score-card" id="scoreCard">
+            <div>
+              <span>Risk Score</span>
+              <strong id="riskScore">0</strong>
+            </div>
+            <p id="riskLabel">No email checked</p>
+          </div>
+
+          <div class="bar">
+            <span id="barFill"></span>
+          </div>
+
+          <div class="severity-grid">
+            <div>
+              <span>Low</span>
+              <strong id="lowSeverity">0</strong>
+            </div>
+            <div>
+              <span>Medium</span>
+              <strong id="mediumSeverity">0</strong>
+            </div>
+            <div>
+              <span>High</span>
+              <strong id="highSeverity">0</strong>
+            </div>
+            <div>
+              <span>Trust</span>
+              <strong id="trustScore">100</strong>
+            </div>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Result</h2>
+              <span>Decision</span>
+            </div>
+            <p id="resultText">Paste an email and click Detect.</p>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Reasons</h2>
+              <span>Signals</span>
+            </div>
+            <ul id="reasonList">
+              <li>No result yet.</li>
+            </ul>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Detected Links</h2>
+              <span>URLs</span>
+            </div>
+            <ul id="linkList">
+              <li>No links found yet.</li>
+            </ul>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Email Header Analysis</h2>
+              <span>SPF DKIM DMARC</span>
+            </div>
+            <ul id="headerList">
+              <li>No header scan yet.</li>
+            </ul>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Attachment Scan</h2>
+              <span>Files</span>
+            </div>
+            <ul id="attachmentList">
+              <li>No attachment scan yet.</li>
+            </ul>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>URL Reputation</h2>
+              <span>Heuristic</span>
+            </div>
+            <ul id="urlReputationList">
+              <li>No URL reputation scan yet.</li>
+            </ul>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Domain Age Check</h2>
+              <span>Estimate</span>
+            </div>
+            <ul id="domainAgeList">
+              <li>No domain age check yet.</li>
+            </ul>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Recommended Action</h2>
+              <span>Response</span>
+            </div>
+            <p id="actionText">Scan an email to see the recommended action.</p>
+            <button class="copy-button" id="copyReportButton" type="button">Copy Report</button>
+            <button class="copy-button" id="downloadReportButton" type="button">Download Report</button>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Keyword Highlights</h2>
+              <span>Risk words</span>
+            </div>
+            <div class="highlight-box" id="highlightBox">No email scanned yet.</div>
+          </div>
+
+          <div class="details">
+            <div class="section-title">
+              <h2>Scan History</h2>
+              <span>Last 5</span>
+            </div>
+            <ul id="historyList">
+              <li>No scan history yet.</li>
+            </ul>
+          </div>
+
+          <div class="details advice">
+            <div class="section-title">
+              <h2>Safety Tips</h2>
+              <span>Before clicking</span>
+            </div>
+            <ul>
+              <li>Do not share passwords through email links.</li>
+              <li>Check if the sender domain is official.</li>
+              <li>Verify urgent messages from a trusted source.</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
